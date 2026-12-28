@@ -12,6 +12,7 @@ A small Discord bot with slash commands, built with Node.js and [discord.js](htt
 | `/coinflip` | Flips a coin |
 | `/serverinfo` | Shows the server name, member count, owner and creation date |
 | `/help` | Lists every command with its options |
+| `/userinfo [user]` | Shows a user's ID, account creation date and server join date |
 
 ## Requirements
 
@@ -49,6 +50,7 @@ src/
     roll.js
     coinflip.js
     serverinfo.js
+    userinfo.js
   lib/
     random.js           small pure helpers (dice roll, coin flip)
 test/

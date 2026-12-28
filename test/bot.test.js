@@ -3,6 +3,7 @@ import test from "node:test";
 
 import { commands, commandMap } from "../src/commands/index.js";
 import help from "../src/commands/help.js";
+import userinfo from "../src/commands/userinfo.js";
 import { flipCoin, rollDice } from "../src/lib/random.js";
 
 test("rollDice returns values inside the dice range", () => {
@@ -60,9 +61,68 @@ test("help lists every command with its options", async () => {
   assert.match(description, /\/help/);
 });
 
+test("userinfo shows account details and the join date when available", async () => {
+  let reply;
+  const user = {
+    id: "123456789",
+    username: "tester",
+    createdTimestamp: 1700000000000,
+    displayAvatarURL: () => "https://example.com/avatar.png",
+  };
+  const interaction = {
+    user,
+    member: null,
+    options: {
+      getUser: () => null,
+      getMember: () => ({ joinedTimestamp: 1710000000000 }),
+    },
+    reply: async (payload) => {
+      reply = payload;
+    },
+  };
+
+  await userinfo.execute(interaction);
+
+  const embed = reply.embeds[0].toJSON();
+  assert.equal(embed.title, "tester");
+  assert.deepEqual(
+    embed.fields.map((field) => field.name),
+    ["User ID", "Account created", "Joined server"]
+  );
+});
+
+test("userinfo works without a server member", async () => {
+  let reply;
+  const user = {
+    id: "123456789",
+    username: "tester",
+    createdTimestamp: 1700000000000,
+    displayAvatarURL: () => "https://example.com/avatar.png",
+  };
+  const interaction = {
+    user,
+    member: null,
+    options: {
+      getUser: () => user,
+      getMember: () => null,
+    },
+    reply: async (payload) => {
+      reply = payload;
+    },
+  };
+
+  await userinfo.execute(interaction);
+
+  const embed = reply.embeds[0].toJSON();
+  assert.deepEqual(
+    embed.fields.map((field) => field.name),
+    ["User ID", "Account created"]
+  );
+});
+
 test("expected slash commands are present", () => {
   assert.deepEqual(
     commands.map((command) => command.data.name).sort(),
-    ["coinflip", "hello", "help", "ping", "roll", "serverinfo"]
+    ["coinflip", "hello", "help", "ping", "roll", "serverinfo", "userinfo"]
   );
 });
