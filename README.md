@@ -11,6 +11,7 @@ A small Discord bot with slash commands, built with Node.js and [discord.js](htt
 | `/roll [sides]` | Rolls a dice with 2–1000 sides (default: 6) |
 | `/coinflip` | Flips a coin |
 | `/serverinfo` | Shows the server name, member count, owner and creation date |
+| `/help` | Lists every command with its options |
 
 ## Requirements
 
@@ -44,6 +45,7 @@ src/
     index.js            list of all commands
     ping.js
     hello.js
+    help.js
     roll.js
     coinflip.js
     serverinfo.js

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { commands, commandMap } from "../src/commands/index.js";
+import help from "../src/commands/help.js";
 import { flipCoin, rollDice } from "../src/lib/random.js";
 
 test("rollDice returns values inside the dice range", () => {
@@ -41,9 +42,27 @@ test("command names are unique and registered in the command map", () => {
   }
 });
 
+test("help lists every command with its options", async () => {
+  let reply;
+  const interaction = {
+    client: { commands: commandMap },
+    reply: async (payload) => {
+      reply = payload;
+    },
+  };
+
+  await help.execute(interaction);
+
+  const description = reply.embeds[0].toJSON().description;
+  assert.match(description, /\/ping/);
+  assert.match(description, /\/hello \[user\]/);
+  assert.match(description, /\/roll \[sides\]/);
+  assert.match(description, /\/help/);
+});
+
 test("expected slash commands are present", () => {
   assert.deepEqual(
     commands.map((command) => command.data.name).sort(),
-    ["coinflip", "hello", "ping", "roll", "serverinfo"]
+    ["coinflip", "hello", "help", "ping", "roll", "serverinfo"]
   );
 });
