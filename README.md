@@ -65,6 +65,12 @@ npm test
 
 The tests use Node's built-in test runner and do not need a Discord token.
 
+## Troubleshooting
+
+- **Slash commands do not show up in Discord** — run `npm run deploy` after adding or changing a command, and make sure the bot was invited with the `applications.commands` scope. Global commands can take up to an hour to appear; set `DISCORD_GUILD_ID` to register them in one server instantly.
+- **`Missing DISCORD_TOKEN` on start** — copy `.env.example` to `.env` and fill in your bot token and application ID.
+- **The bot is online but ignores commands** — check the console for errors. The bot only handles slash commands, not prefix commands.
+
 ## License
 
 MIT
